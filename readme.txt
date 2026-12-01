@@ -2,7 +2,7 @@
 Contributors: themekraft, svenl77, konrads, buddyforms, shabushabu, projectkarol, gfirem, jnfdev, camiloluna
 Tags: custom form, form builder, registration, user registration, forms
 Requires at least: 5.9
-Tested up to: 7.1
+Tested up to: 7.2
 Stable tag: 2.10.11
 Requires PHP: 7.4
 License: GPLv2
