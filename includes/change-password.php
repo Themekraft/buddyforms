@@ -11,7 +11,7 @@ function buddyforms_change_password_form( $redirect_url = '' ) {
 		$current_url = get_permalink( $post->ID );
 	} else {
 		$pageURL = 'http';
-		if ( $_SERVER['HTTPS'] == 'on' ) {
+		if ( is_ssl() ) {
 			$pageURL .= 's';
 		}
 		$pageURL .= '://';
