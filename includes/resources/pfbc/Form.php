@@ -529,7 +529,9 @@ JS;
 		if ( ! empty( $output ) ) {
 			file_put_contents( dirname( BUDDYFORMS_INCLUDES_PATH ) . '/assets/js/bf-render-js-' . $form_slug . '.js', $output );
 			$form_global_js_url = BUDDYFORMS_ASSETS . 'js/bf-render-js-' . $form_slug . '.js';
-			wp_register_script( 'bf-render-js-' . $form_slug, $form_global_js_url );
+			// Footer and jQuery dependency: block themes render the form before wp_head, so a
+			// script printed in the head would run before jQuery and document.body exist.
+			wp_register_script( 'bf-render-js-' . $form_slug, $form_global_js_url, array( 'jquery' ), false, true );
 			wp_enqueue_script( 'bf-render-js-' . $form_slug );
 		}
 	}
