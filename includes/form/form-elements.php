@@ -945,7 +945,7 @@ function buddyforms_form_elements( &$form, $args, $recovering = false ) {
 						if ( $has_error ) {
 							$classes .= ' error';
 						}
-						$str .= '<button class="' . $classes . '" field_id="' . $field_id . '" data-form="' . $form_slug . '" data-slug="' . $slug . '" ' . $data_multiple . ' ' . $allowed_types . ' ' . $library_types . 'data-choose="' . __( 'Add into', 'buddyforms' ) . '" data-update="' . __( 'Add ', 'buddyforms' ) . $name . '" data-delete="' . __( 'Delete ', 'buddyforms' ) . '" data-text="' . __( 'Delete', 'buddyforms' ) . '">' . $name_inline . '</button>';
+						$str .= '<button class="' . $classes . '" field_id="' . $field_id . '" data-form="' . $form_slug . '" data-slug="' . $slug . '" ' . $data_multiple . ' ' . $allowed_types . ' ' . $library_types . ' data-choose="' . __( 'Add into', 'buddyforms' ) . '" data-update="' . __( 'Add ', 'buddyforms' ) . $name . '" data-delete="' . __( 'Delete ', 'buddyforms' ) . '" data-text="' . __( 'Delete', 'buddyforms' ) . '">' . $name_inline . '</button>';
 						$str .= '</span>';
 
 						$str .= '</div>';
