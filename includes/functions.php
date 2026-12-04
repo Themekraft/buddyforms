@@ -2658,6 +2658,8 @@ function buddyforms_wp_kses_allowed_atts(){
 			'data-placeholder'    => array(),
 			'placeholder'         => array(),
 			'data-select2-id'     => array(),
+			// Read by add-on form builder scripts (ACF Field group select).
+			'data-field_id'       => array(),
 		),
 		'option'    => array(
 			'class'               => array(),
@@ -2719,6 +2721,9 @@ function buddyforms_wp_kses_allowed_atts(){
 			'data-gdpr-type'   => array(),
 			'data-form-slug'   => array(),
 			'onclick'          => array(),
+			// File field: delete link of an attached file (media-uploader.js).
+			'data-slug'        => array(),
+			'data-tip'         => array(),
 		),
 		'button'   => array(
 			'class'             => array(),
@@ -2739,6 +2744,16 @@ function buddyforms_wp_kses_allowed_atts(){
 			'field_id'          => array(),
 			'accepted_files'    => array(),
 			'onclick'           => array(),
+			// File field: "Attach File" button read by media-uploader.js.
+			'data-form'         => array(),
+			'data-slug'         => array(),
+			'data-multiple'     => array(),
+			'data-allowed_type' => array(),
+			'data-library_type' => array(),
+			'data-choose'       => array(),
+			'data-update'       => array(),
+			'data-delete'       => array(),
+			'data-text'         => array(),
 		),
 		'i' => array(
 			'class' => array(),
@@ -2815,6 +2830,8 @@ function buddyforms_wp_kses_allowed_atts(){
 			'aria-selected'    => array(),
 			'aria-expanded'    => array(),
 			'data-field-id'    => array(),
+			// File field: attached file entry read by media-uploader.js.
+			'data-attachment_id' => array(),
 		),
 		'table' => array(
 			'class'   => array(),
