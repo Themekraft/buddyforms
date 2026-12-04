@@ -144,8 +144,9 @@ class Form extends Base {
 		directory, you may need to set this property in the form's configure method or directly in this
 		constructor.*/
 		$path = dirname( __FILE__ ) . '/Resources';
-		if ( strpos( $path, filter_var( wp_unslash( $_SERVER['DOCUMENT_ROOT'] ), FILTER_SANITIZE_STRING ) ) !== false ) {
-			$this->resourcesPath = substr( $path, strlen( filter_var( wp_unslash( $_SERVER['DOCUMENT_ROOT'] ), FILTER_SANITIZE_STRING ) ) );
+		$document_root = isset( $_SERVER['DOCUMENT_ROOT'] ) ? buddyforms_sanitize_string( wp_unslash( $_SERVER['DOCUMENT_ROOT'] ) ) : '';
+		if ( strpos( $path, $document_root ) !== false ) {
+			$this->resourcesPath = substr( $path, strlen( $document_root ) );
 		} else {
 			$this->resourcesPath = '/PFBC/Resources';
 		}
@@ -528,7 +529,9 @@ JS;
 		if ( ! empty( $output ) ) {
 			file_put_contents( dirname( BUDDYFORMS_INCLUDES_PATH ) . '/assets/js/bf-render-js-' . $form_slug . '.js', $output );
 			$form_global_js_url = BUDDYFORMS_ASSETS . 'js/bf-render-js-' . $form_slug . '.js';
-			wp_register_script( 'bf-render-js-' . $form_slug, $form_global_js_url );
+			// Footer and jQuery dependency: block themes render the form before wp_head, so a
+			// script printed in the head would run before jQuery and document.body exist.
+			wp_register_script( 'bf-render-js-' . $form_slug, $form_global_js_url, array( 'jquery' ), false, true );
 			wp_enqueue_script( 'bf-render-js-' . $form_slug );
 		}
 	}
