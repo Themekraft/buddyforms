@@ -95,7 +95,10 @@ class Validation_Captcha extends Validation {
 		$response = curl_exec( $ch );
 		$error    = curl_error( $ch ); // Check for errors
 
-		curl_close( $ch );
+		// curl_close() has no effect since PHP 8.0 and is deprecated since PHP 8.5.
+		if ( PHP_VERSION_ID < 80000 ) {
+			curl_close( $ch );
+		}
 
 		if ( $error ) {
 			error_log( 'Google CAPTCHA cURL error: ' . $error ); // Log errors if any
