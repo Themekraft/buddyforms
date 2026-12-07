@@ -9,8 +9,6 @@
 /phpcs.xml
 /scoper.inc.php
 /readme.md
-/package.json
-/package-lock.json
 /includes/admin/pricing-page/package-lock.json
 /.gitattributes
 /assets/resources/tk_icons/Read Me.txt
